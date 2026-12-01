@@ -1,0 +1,11 @@
+{
+  "name":"LineLuz | Anamnese para Tatuagem",
+  "short_name":"LineLuz",
+  "description":"Ficha de anamnese para tatuagem",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#efefed",
+  "theme_color":"#171717",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

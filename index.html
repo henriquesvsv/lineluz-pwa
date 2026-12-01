@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717"><meta name="description" content="Ficha de anamnese para tatuagem — LineLuz">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>LineLuz | Anamnese</title>
+<style>
+:root{--ink:#171717;--muted:#686868;--line:#dedede;--paper:#fff;--soft:#f5f5f3;--accent:#b88b55}
+*{box-sizing:border-box}body{margin:0;background:#efefed;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:white;padding:20px max(18px,calc((100% - 900px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:.16em;font-size:1.15rem}.brand span{color:#d6b58c}
+header small{color:#ddd}main{max-width:900px;margin:24px auto;padding:0 14px 40px}
+.intro{margin:0 0 18px;color:var(--muted)}form{display:grid;gap:16px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{font-size:1.05rem;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;border:1px solid #c9c9c9;border-radius:8px;padding:12px;background:white;color:var(--ink);min-height:46px}
+textarea{min-height:90px;resize:vertical}fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:650;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line);border-radius:8px;font-weight:400;margin:0;min-height:44px}
+.choice input{width:20px;height:20px;min-height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--ink)}
+.note{font-size:.86rem;color:var(--muted);margin:8px 0 0}.consent{background:#faf7f2;border-color:#e5d7c5}
+.signature-wrap{border:1px dashed #aaa;border-radius:10px;overflow:hidden;background:#fff}
+canvas{display:block;width:100%;height:150px;touch-action:none}.sig-actions{display:flex;justify-content:flex-end;margin-top:7px}
+button{font:600 1rem system-ui;border:0;border-radius:9px;padding:12px 16px;cursor:pointer}
+.secondary{background:#eee;color:#222}.primary{background:var(--ink);color:white}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.status{font-size:.9rem;color:var(--muted);margin-right:auto;align-self:center}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:16px}
+@media(max-width:600px){.grid,.choices{grid-template-columns:1fr}section{padding:16px}header{align-items:flex-start;flex-direction:column;gap:4px}.actions button{flex:1}}
+@media print{body{background:white}header{background:white;color:#111;padding:0 0 14px;border-bottom:2px solid #111}header small{color:#333}main{margin:0;max-width:none;padding:12px 0}section{break-inside:avoid;border:1px solid #aaa;padding:12px}form{gap:10px}.actions,.sig-actions,.intro,footer{display:none}input,select,textarea{border:0;border-bottom:1px solid #aaa;border-radius:0;padding:4px;min-height:25px}textarea{min-height:45px}.choice{padding:5px}}
+</style></head>
+<body>
+<header><div class="brand">LINE<span>LUZ</span></div><small>Ficha de anamnese • Tatuagem</small></header>
+<main>
+<p class="intro">Preencha junto com o cliente antes do procedimento. Os campos com * são obrigatórios.</p>
+<form id="form">
+<section><h2>1. Dados do cliente</h2><div class="grid">
+<div><label for="nome">Nome completo *</label><input id="nome" name="Nome completo" required autocomplete="name"></div>
+<div><label for="nascimento">Data de nascimento *</label><input id="nascimento" name="Data de nascimento" type="date" required></div>
+<div><label for="telefone">Telefone *</label><input id="telefone" name="Telefone" type="tel" required autocomplete="tel"></div>
+<div><label for="email">E-mail</label><input id="email" name="E-mail" type="email" autocomplete="email"></div>
+<div class="full"><label for="emergencia">Contato de emergência (nome e telefone)</label><input id="emergencia" name="Contato de emergência"></div>
+</div></section>
+<section><h2>2. Informações sobre a tatuagem</h2><div class="grid">
+<div><label for="data">Data do procedimento *</label><input id="data" name="Data do procedimento" type="date" required></div>
+<div><label for="local">Local do corpo *</label><input id="local" name="Local do corpo" required></div>
+<div><label for="estilo">Estilo / descrição</label><input id="estilo" name="Estilo / descrição"></div>
+<div><label for="dimensao">Tamanho aproximado</label><input id="dimensao" name="Tamanho aproximado" placeholder="Ex.: 10 × 8 cm"></div>
+<div class="full"><label for="ideia">Referências ou observações</label><textarea id="ideia" name="Referências ou observações"></textarea></div>
+</div></section>
+<section><h2>3. Histórico de saúde</h2>
+<p class="note">Marque “Sim” quando aplicável. Se houver dúvida, converse com o profissional antes de prosseguir.</p>
+<div id="health"></div>
+<div class="grid"><div class="full"><label for="detalhes">Detalhes, diagnóstico relevante ou orientações médicas</label><textarea id="detalhes" name="Detalhes de saúde"></textarea></div>
+<div><label for="medicamentos">Medicamentos em uso</label><textarea id="medicamentos" name="Medicamentos em uso"></textarea></div>
+<div><label for="alergias">Alergias (incluindo látex, pigmentos, antissépticos)</label><textarea id="alergias" name="Alergias"></textarea></div></div>
+</section>
+<section><h2>4. Pele e cicatrização</h2><div id="skin"></div>
+<div class="grid"><div><label for="peleobs">Observações sobre a pele / cicatrização</label><textarea id="peleobs" name="Observações pele"></textarea></div>
+<div><label for="cuidados">Consegue seguir os cuidados pós-tatuagem?</label><select id="cuidados" name="Cuidados pós-tatuagem"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Preciso de orientação</option></select></div></div>
+</section>
+<section><h2>5. Confirmações e consentimento</h2>
+<div id="confirm"></div>
+<div class="grid"><div><label for="duvidas">Dúvidas ou observações do cliente</label><textarea id="duvidas" name="Dúvidas do cliente"></textarea></div>
+<div><label for="profissional">Nome do profissional</label><input id="profissional" name="Nome do profissional"></div></div>
+<p class="note">Este formulário registra informações fornecidas pelo cliente e não substitui avaliação médica. Em caso de condição de saúde, alergia ou dúvida relevante, adie o procedimento e oriente o cliente a buscar avaliação profissional de saúde.</p>
+</section>
+<section><h2>6. Assinaturas</h2><div class="grid">
+<div><label>Assinatura do cliente *</label><div class="signature-wrap"><canvas id="sigClient" aria-label="Área para assinatura do cliente"></canvas></div><div class="sig-actions"><button type="button" class="secondary" data-clear="sigClient">Limpar assinatura</button></div></div>
+<div><label>Assinatura do profissional</label><div class="signature-wrap"><canvas id="sigPro" aria-label="Área para assinatura do profissional"></canvas></div><div class="sig-actions"><button type="button" class="secondary" data-clear="sigPro">Limpar assinatura</button></div></div>
+</div><p class="note">Ao assinar, o cliente confirma que respondeu com veracidade, informou condições relevantes e teve oportunidade de esclarecer dúvidas.</p></section>
+<div class="actions"><span class="status" id="status" aria-live="polite">Os dados ficam neste dispositivo enquanto a página estiver aberta.</span><button type="button" class="secondary" id="reset">Limpar ficha</button><button type="button" class="secondary" id="export">Exportar ficha (.json)</button><button type="submit" class="primary">Imprimir / salvar PDF</button></div>
+</form><footer>LineLuz • Anamnese para tatuagem • Mantenha os dados do cliente protegidos.</footer>
+</main>
+<script>
+const questions={
+health:["Está grávida ou amamentando?","Tem diabetes ou outra condição que afete a cicatrização?","Tem condição cardíaca, imunológica ou de coagulação relevante?","Usa anticoagulantes ou medicamentos que afetem sangramento/cicatrização?","Tem histórico de desmaio ou reação durante procedimentos?","Tem epilepsia ou condição que possa exigir cuidados durante a sessão?","Está com febre, infecção ou se sentindo doente hoje?","Tem alergias conhecidas? (detalhe abaixo)","Tem histórico de queloide ou cicatriz hipertrófica?","Fez uso recente de álcool ou outras substâncias?"],
+skin:["A área está com ferida, irritação, queimadura, infecção ou lesão?","Há manchas, pintas ou alterações na área que devem ser avaliadas?","A área recebeu sol intenso ou bronzeamento recente?","Fez procedimento dermatológico recente na área?"],
+confirm:["Confirmo que informei de forma verdadeira meu histórico de saúde, alergias e medicamentos.","Entendi que a tatuagem envolve perfuração da pele e riscos, incluindo dor, sangramento, infecção, alergia e alterações na cicatrização.","Recebi orientações de cuidados posteriores e sei que devo procurar atendimento de saúde diante de sinais preocupantes.","Autorizo a realização do procedimento descrito nesta ficha."]
+};
+function renderChecks(id,items,prefix){document.getElementById(id).innerHTML=items.map((q,i)=>`<fieldset><legend>${q}</legend><div class="choices">${(prefix==="confirm"?["Li e concordo","Não concordo"]:["Não","Sim"]).map((v,j)=>`<label class="choice"><input type="${prefix==="confirm"?"checkbox":"radio"}" name="${prefix}_${i}" value="${v}" ${prefix==="confirm"?"":"required"}> ${v}</label>`).join("")}</div></fieldset>`).join("")}
+renderChecks("health",questions.health,"health");renderChecks("skin",questions.skin,"skin");renderChecks("confirm",questions.confirm,"confirm");
+const canvases={};
+function setupCanvas(id){const c=document.getElementById(id),ctx=c.getContext("2d");canvases[id]={c,ctx,drawing:false,has:false};
+function resize(){const ratio=window.devicePixelRatio||1,rect=c.getBoundingClientRect();const old=c.toDataURL();c.width=rect.width*ratio;c.height=150*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.2;ctx.lineCap="round";ctx.strokeStyle="#171717";if(canvases[id].has){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,rect.width,150);im.src=old}}
+resize();window.addEventListener("resize",resize);
+function point(e){const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+c.addEventListener("pointerdown",e=>{e.preventDefault();c.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);canvases[id].drawing=true;canvases[id].has=true});
+c.addEventListener("pointermove",e=>{if(!canvases[id].drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+function end(){canvases[id].drawing=false}c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end)}
+setupCanvas("sigClient");setupCanvas("sigPro");
+document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{const o=canvases[b.dataset.clear];o.ctx.clearRect(0,0,o.c.width,o.c.height);o.has=false});
+function collect(){const data={estudio:"LineLuz",geradoEm:new Date().toISOString(),respostas:{}};new FormData(document.getElementById("form")).forEach((v,k)=>{if(k!==""){if(data.respostas[k])data.respostas[k]+="; "+v;else data.respostas[k]=v}});data.assinaturas={cliente:canvases.sigClient.has?canvases.sigClient.c.toDataURL("image/png"):null,profissional:canvases.sigPro.has?canvases.sigPro.c.toDataURL("image/png"):null};return data}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();if(!canvases.sigClient.has){document.getElementById("status").textContent="A assinatura do cliente é obrigatória.";return}window.print()});
+document.getElementById("export").onclick=()=>{if(!document.getElementById("form").reportValidity())return;const blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="lineluz-anamnese-"+(document.getElementById("nome").value.trim().replace(/\s+/g,"-")||"cliente")+".json";a.click();URL.revokeObjectURL(a.href);document.getElementById("status").textContent="Arquivo exportado. Guarde-o em local protegido."};
+document.getElementById("reset").onclick=()=>{if(confirm("Apagar todos os campos e assinaturas desta ficha?")){document.getElementById("form").reset();Object.values(canvases).forEach(o=>{o.ctx.clearRect(0,0,o.c.width,o.c.height);o.has=false});document.getElementById("status").textContent="Ficha limpa."}};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
